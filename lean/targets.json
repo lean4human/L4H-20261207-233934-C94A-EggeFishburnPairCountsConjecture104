@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-233934-C94A-EggeFishburnPairCountsConjecture104",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A Fishburn permutation is a permutation $\\pi$ of $\\{1,\\ldots,n\\}$ with no indices $i,j$ such that $1\\le i<i+1<j\\le n$ and $\\pi_i=\\pi_j+1<\\pi_{i+1}$. A permutation avoids a classical pattern if no subsequence has the relative order of that pattern. Let $F_n(\\sigma,\\tau)$ denote the set of Fishburn permutations of length $n$ that avoid both $\\sigma$ and $\\tau$. For every integer $n\\ge 1$, Egge conjectures that\n\n$$|F_n(1324,2143)|=|F_n(1423,2143)|=|F_n(1423,3124)|=(n-1)2^{n-2}+1.$$\n\nAt $n=1$ the formula gives $1$.",
+          "title": "Egge’s Conjecture 10.4 on counting Fishburn permutations avoiding pairs of patterns",
+          "value": "The conjecture gives one explicit formula for three pairs of forbidden patterns drawn from the single-pattern Catalan class, and yields an enumerative equivalence among the three resulting Fishburn families."
+        },
+        "zh": {
+          "statement": "设 $\\pi$ 是 $\\{1,\\ldots,n\\}$ 的一个置换。若不存在满足 $1\\le i<i+1<j\\le n$ 且 $\\pi_i=\\pi_j+1<\\pi_{i+1}$ 的下标 $i,j$，则称 $\\pi$ 为 Fishburn 置换。若置换中没有子序列的相对大小次序与某经典模式一致，则称该置换避免该模式。记 $F_n(\\sigma,\\tau)$ 为长度为 $n$ 且同时避免 $\\sigma$ 和 $\\tau$ 的 Fishburn 置换集合。Egge 猜想对每个整数 $n\\ge 1$，均有\n\n$$|F_n(1324,2143)|=|F_n(1423,2143)|=|F_n(1423,3124)|=(n-1)2^{n-2}+1.$$\n\n在 $n=1$ 时，右端等于 $1$。",
+          "title": "Egge 猜想 10.4：同时避免两个模式的 Fishburn 置换计数",
+          "value": "猜想为由卡特兰计数类中的单个模式组成的三组禁用模式对给出同一显式公式，从而得到这三类 Fishburn 置换的计数等价。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric S. Egge"
+        ],
+        "locator": "§10, Conjecture 10.4, p. 36. §1, pp. 1–3, defines Fishburn permutations and classical pattern avoidance.",
+        "path": "README.md",
+        "prior_credit": "Juan B. Gil and Michael D. Weiner proved Catalan enumeration for each of the four single forbidden patterns in §3 of On Pattern-Avoiding Fishburn Permutations. Egge posed the three pair counts in 2022 and reports checking them through n = 17 in arXiv:2208.01484v1. The pinned trureturing theorem FishburnTenFour.result proves all three counts for n ≥ 1.",
+        "revision": "a62615403e403ad1eaa6965946a558c8092e59a9",
+        "sha256": "332ab1d9a8230bd3d0b32592a210b2adff79628e6487ddcba5772fef0269c630"
+      },
+      "state": "preparing",
+      "target_digest": "54615e6c165aba288cd8d8ad3009ac0dd5fee0c7863f3e8aac05f54169674d0f"
+    }
+  }
 }
