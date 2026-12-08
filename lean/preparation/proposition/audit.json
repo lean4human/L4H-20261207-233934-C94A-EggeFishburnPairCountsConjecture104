@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1, the only possible list is [1]. At n = 2, the lists are [1,2] and [2,1].",
+      "clause": "permutations-of-length-n",
+      "conclusion": "The first membership test selects exactly one-line permutations of length n.",
+      "definitions": "List.range' 1 n is [1,…,n] in increasing order. List.Perm preserves multiplicities and allows every reordering.",
+      "dependencies": "List.Perm and List.range' from Lean/Mathlib.",
+      "hypotheses": "The outer target assumes 1 ≤ n.",
+      "nonvacuity": "The increasing list is a permutation for every n.",
+      "quantifiers": "For each length n the set ranges over all lists p of natural numbers.",
+      "scope_and_credit": "Egge v1 §1, pp. 1–2, specifies one-line notation and construction by inserting 1, 2, …, n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no such index triples at lengths 1 or 2. At length 3, [2,3,1] violates the condition.",
+      "clause": "fishburn-condition",
+      "conclusion": "Forbids precisely the rise at positions i and i + 1 with the predecessor of its first value at j.",
+      "definitions": "Shift both indices in the paper down by one. Replace the first entry in the rise inequality by p[j] + 1 using the companion equality.",
+      "dependencies": "Natural-number inequalities and list indexing.",
+      "hypotheses": "The two index inequalities imply i, i + 1 and j all belong to the list, so no getD default participates.",
+      "nonvacuity": "Increasing permutations satisfy the condition since an earlier value cannot be one greater than a later value.",
+      "quantifiers": "The negative condition holds for all zero-based indices i and j such that i + 1 < j and j < p.length.",
+      "scope_and_credit": "Egge v1 §1, p. 1. A Fishburn permutation is a permutation π, written in one-line notation, with no subsequence πⱼ, πⱼ₊₁, πₖ for which j + 1 < k, πⱼ = πₖ + 1, and πⱼ₊₁ > πⱼ. The notation here is a plain-text transcription.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A four-entry mapped list cannot be a sublist of any list of length under four.",
+      "clause": "classical-occurrence",
+      "conclusion": "A mapped sublist has exactly the pattern’s relative order. Conversely, sort the four distinct selected values to obtain x(1) < … < x(4) and extend x arbitrarily outside those ranks.",
+      "definitions": "All four literal patterns use ranks 1, 2, 3, 4 once each, so foldr max 0 yields k = 4. List.Sublist is an order-preserving selection of entries.",
+      "dependencies": "List.foldr, max, List.map and List.Sublist.",
+      "hypotheses": "The target uses only those four classical permutations as patterns.",
+      "nonvacuity": "Each pattern occurs in itself with x the identity. For example [1,3,2,4] contains 1324.",
+      "quantifiers": "Occurrence uses an existential rank-to-value function x with consecutive strict inequalities on ranks 1 through k and membership for every rank.",
+      "scope_and_credit": "Egge v1 §1, p. 3. In general, we say a sequence α of nonnegative integers contains a sequence β whenever α has a subsequence with the same length and relative order as β. We say α avoids β whenever α does not contain β.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Below length four the pattern tests always hold, so the sets reduce to length-n Fishburn permutations.",
+      "clause": "simultaneous-avoidance",
+      "conclusion": "The counted set is exactly the simultaneous avoidance family in the paper.",
+      "definitions": "Set membership conjoins the permutation property, the Fishburn property and avoidance of each listed pattern.",
+      "dependencies": "The local IsFishburn and Occurs predicates.",
+      "hypotheses": "Each pattern list used by the target has exactly two specified classical length-four patterns.",
+      "nonvacuity": "List.range' 1 n belongs to all three families because each forbidden pattern has a descent.",
+      "quantifiers": "For each length and each candidate list, forbid an occurrence for every pattern that is a member of the specified list of patterns.",
+      "scope_and_credit": "Egge v1 §1, p. 3. we write Fₙ(σ₁, …, σₖ) to denote the set of Fishburn permutations of length n which avoid each of σ₁, …, σₖ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 is included and n = 0 is outside the source quantifier.",
+      "clause": "positive-length",
+      "conclusion": "The claim covers every positive length and imposes no condition at length zero.",
+      "definitions": "n is the number of entries in a one-line permutation of 1 through n.",
+      "dependencies": "Lean natural numbers and order.",
+      "hypotheses": "1 ≤ n is the sole outer hypothesis and applies to all three counts.",
+      "nonvacuity": "Every positive natural number satisfies the hypothesis, including 1, 2 and 3.",
+      "quantifiers": "Universal over natural n, with the source’s lower bound expressed by the implication 1 ≤ n → ….",
+      "scope_and_credit": "Egge v1 §10, p. 36, opening of Conjecture 10.4, “For all n ≥ 1,”.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the singleton count is 1 and both versions of the formula give 1 because n − 1 = 0. At n = 2 and 3 the counts are 2 and 5.",
+      "clause": "count-1324-2143",
+      "conclusion": "This family’s cardinality equals the explicit common value (n − 1)2^(n−2) + 1.",
+      "definitions": "The digit lists on this line give the indicated pair. Set.ncard is the cardinality of the corresponding finite set.",
+      "dependencies": "Local avoiders and Mathlib Set.ncard. For n ≥ 2 both subtractions in the formula have their ordinary nonnegative values.",
+      "hypotheses": "Both classical avoidance conditions apply to Fishburn permutations of 1,…,n.",
+      "nonvacuity": "The set contains the increasing permutation and is contained in the finite family of reorderings of [1,…,n].",
+      "quantifiers": "For each n in the common domain of all positive lengths.",
+      "scope_and_credit": "The corresponding term of the displayed equality in Egge v1 §10, p. 36, Conjecture 10.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the singleton count is 1 and both versions of the formula give 1 because n − 1 = 0. At n = 2 and 3 the counts are 2 and 5.",
+      "clause": "count-1423-2143",
+      "conclusion": "This family’s cardinality equals the explicit common value (n − 1)2^(n−2) + 1.",
+      "definitions": "The digit lists on this line give the indicated pair. Set.ncard is the cardinality of the corresponding finite set.",
+      "dependencies": "Local avoiders and Mathlib Set.ncard. For n ≥ 2 both subtractions in the formula have their ordinary nonnegative values.",
+      "hypotheses": "Both classical avoidance conditions apply to Fishburn permutations of 1,…,n.",
+      "nonvacuity": "The set contains the increasing permutation and is contained in the finite family of reorderings of [1,…,n].",
+      "quantifiers": "For each n in the common domain of all positive lengths.",
+      "scope_and_credit": "The corresponding term of the displayed equality in Egge v1 §10, p. 36, Conjecture 10.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the singleton count is 1 and both versions of the formula give 1 because n − 1 = 0. At n = 2 and 3 the counts are 2 and 5.",
+      "clause": "count-1423-3124",
+      "conclusion": "This family’s cardinality equals the explicit common value (n − 1)2^(n−2) + 1.",
+      "definitions": "The digit lists on this line give the indicated pair. Set.ncard is the cardinality of the corresponding finite set.",
+      "dependencies": "Local avoiders and Mathlib Set.ncard. For n ≥ 2 both subtractions in the formula have their ordinary nonnegative values.",
+      "hypotheses": "Both classical avoidance conditions apply to Fishburn permutations of 1,…,n.",
+      "nonvacuity": "The set contains the increasing permutation and is contained in the finite family of reorderings of [1,…,n].",
+      "quantifiers": "For each n in the common domain of all positive lengths.",
+      "scope_and_credit": "The corresponding term of the displayed equality in Egge v1 §10, p. 36, Conjecture 10.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The frozen manuscript explicitly records the value 1 at the lower end n = 1.",
+      "clause": "complete-equality-chain",
+      "conclusion": "The three equations to the common value imply the source’s equality chain by transitivity, and the source chain implies all three equations.",
+      "definitions": "Each term counts its own finite pair-avoidance class; the right-hand side is common to the three.",
+      "dependencies": "Mathlib and definitions in the frozen Target.lean.",
+      "hypotheses": "Positive length and the membership definitions above.",
+      "nonvacuity": "All three sets are nonempty finite sets for every positive length.",
+      "quantifiers": "One shared ∀ n : ℕ with the 1 ≤ n hypothesis throughout.",
+      "scope_and_credit": "Egge v1 §10, p. 36, full conjecture (math transcribed in plain text). Conjecture 10.4. For all n ≥ 1, |Fₙ(1324,2143)| = |Fₙ(1423,2143)| = |Fₙ(1423,3124)| = (n − 1)2^(n−2) + 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a555ecb4a8598569d44c70db680d40ddc049be48555f5c6eb5cdd269465fbb5b",
+  "repository": "lean4human/L4H-20261207-233934-C94A-EggeFishburnPairCountsConjecture104",
+  "reviewer_operation": "site-review-669MNNd55bapZnUwVXAOY561BDeOC2g0EvKlFEWpBzI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the versioned arXiv PDF (pp. 1, 3 and 36) and its HTML anchor, then the GitHub API files for the production context’s sourceRevision. The PDF supplies the exact definition and notation transcribed above. The excerpt fields quote the frozen README.md byte-for-byte as the admission validator checks against that manuscript. The source has one universal quantifier and one chain of four terms. The three Lean conjuncts keep every cardinality, the shared arithmetic value and every positive length. Section 10 places the nearby pattern-family questions in separately numbered conjectures. Both frozen statement languages reproduce the three pairs and the boundary at length 1.",
+  "source_digest": "332ab1d9a8230bd3d0b32592a210b2adff79628e6487ddcba5772fef0269c630",
+  "target_id": "proposition"
+}

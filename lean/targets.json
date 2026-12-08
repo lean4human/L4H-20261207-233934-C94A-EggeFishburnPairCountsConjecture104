@@ -24,6 +24,30 @@
           "value": "猜想为由卡特兰计数类中的单个模式组成的三组禁用模式对给出同一显式公式，从而得到这三类 Fishburn 置换的计数等价。"
         }
       },
+      "review": {
+        "boundary_cases": "The n = 0 instance is outside the quantifier. For n = 1 the only list is [1] and the source’s coefficient 0 makes the value 1 even though the printed exponent is −1. Lean truncates n − 2 to 0 there and gives 1 as well. For n ≥ 2 the Lean natural arithmetic agrees directly with the source. For n = 2 and n = 3 classical avoidance is automatic, and the Fishburn counts are 2 and 5.",
+        "correspondence": {
+          "conclusion": "The cardinalities of the families for (1324,2143), (1423,2143) and (1423,3124) each equal (n − 1)2^(n−2) + 1.",
+          "correspondence": "At the fixed sourceRevision, the exact README.md excerpts are paired with literal Target.lean fragments. The paper’s one-based indices shift to zero-based indices. Strictly increasing rank substitutions realize classical relative order. Equality of each of the three cardinalities to the common value is equivalent to the source chain.",
+          "definitions": "Egge v1 §1, p. 1. A Fishburn permutation is a permutation π, written in one-line notation, with no subsequence πⱼ, πⱼ₊₁, πₖ for which j + 1 < k, πⱼ = πₖ + 1, and πⱼ₊₁ > πⱼ. Egge v1 §1, p. 3. In general, we say a sequence α of nonnegative integers contains a sequence β whenever α has a subsequence with the same length and relative order as β. We say α avoids β whenever α does not contain β. we write Fₙ(σ₁, …, σₖ) to denote the set of Fishburn permutations of length n which avoid each of σ₁, …, σₖ.",
+          "hypotheses": "Positive integer length. The objects are one-line permutations of 1 through n, with the Fishburn restriction and each specified pair of classical avoidances applied in its own count.",
+          "reviewer": "site-review-669MNNd55bapZnUwVXAOY561BDeOC2g0EvKlFEWpBzI",
+          "scope": "The three pair counts of Conjecture 10.4 together, with n = 1 included. The adjacent conjectures treat other pattern families. Egge reports numerical checks through n = 17 in the paragraph immediately before the conjecture.",
+          "source_statement": "arXiv:2208.01484v1, §10, p. 36 (HTML #S10.Thmtheorem4). Conjecture 10.4. For all n ≥ 1, |Fₙ(1324,2143)| = |Fₙ(1423,2143)| = |Fₙ(1423,3124)| = (n − 1)2^(n−2) + 1."
+        },
+        "dependencies": "The source comparison uses Egge v1 §§1 and 10. Target.lean imports Mathlib and defines Fishburn membership and pattern occurrence locally. Its use of Set.ncard is on finite sets.",
+        "domains": "Natural lengths with 1 ≤ n and lists permuting [1,…,n]. Each pattern is a permutation of [1,2,3,4]. All counted sets are finite subsets of the reorderings of a fixed finite list.",
+        "evidence": {
+          "audit_sha256": "9208105e95d96267a0c60eac69a09d9f3b3b68fb2fc186b1e01e423644b3dc76",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a555ecb4a8598569d44c70db680d40ddc049be48555f5c6eb5cdd269465fbb5b"
+        },
+        "nonvacuity": "Growing identity lists [1,…,n] satisfy every family membership test. Each forbidden pattern has a descent, and an increasing list cannot have a rise followed by the predecessor of its first value.",
+        "preparer": "site-publication-a62615403e403ad1eaa6965946a558c8092e59a9",
+        "reviewer": "site-review-669MNNd55bapZnUwVXAOY561BDeOC2g0EvKlFEWpBzI",
+        "source_sha256": "332ab1d9a8230bd3d0b32592a210b2adff79628e6487ddcba5772fef0269c630",
+        "target_digest": "54615e6c165aba288cd8d8ad3009ac0dd5fee0c7863f3e8aac05f54169674d0f"
+      },
       "source": {
         "authors": [
           "Eric S. Egge"
@@ -34,7 +58,7 @@
         "revision": "a62615403e403ad1eaa6965946a558c8092e59a9",
         "sha256": "332ab1d9a8230bd3d0b32592a210b2adff79628e6487ddcba5772fef0269c630"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "54615e6c165aba288cd8d8ad3009ac0dd5fee0c7863f3e8aac05f54169674d0f"
     }
   }
